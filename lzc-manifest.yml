@@ -1,0 +1,35 @@
+lzc-sdk-version: "0.1"
+name: memEx
+package: xyz.mxue.memex
+version: 0.0.1
+description: 一个结构化的个人知识库，灵感来自 zettlekasten 和 org-mode。
+homepage: https://github.com/shibaobun/memex
+author: shibaobun
+application:
+  subdomain: memex
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://memex.xyz.mxue.memex.lzcapp:4000/
+services:
+  memex:
+    image: registry.lazycat.cloud/mxuexxmy/shibaobun/memex:3129a048bbd13aaa
+    user: root
+    environment:
+      - HOST=https://memex.${LAZYCAT_BOX_DOMAIN}
+      - SECRET_KEY_BASE=Y2zu9QJX59jVtLI0/W3VIih0JY9pCUel5bxo/8rlezZDNpwT+1Gq/hzHRxfDm+7S
+      - DATABASE_URL=ecto://postgres:postgres@memex-db/memex
+    depends_on:
+      - memex-db
+  memex-db:
+    image: registry.lazycat.cloud/mxuexxmy/library/postgres:7c9b0fe77850f30d
+    user: root
+    environment:
+      - POSTGRES_USER="postgres"
+      - POSTGRES_PASSWORD="postgres"
+      - POSTGRES_DB="memex"
+    binds:
+      - /lzcapp/var/data:/var/lib/postgresql/data

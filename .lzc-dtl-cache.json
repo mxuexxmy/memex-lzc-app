@@ -1,0 +1,36 @@
+{
+  "name": "memEx",
+  "package": "xyz.mxue.memex",
+  "description": "一个结构化的个人知识库，灵感来自 zettlekasten 和 org-mode。",
+  "homepage": "https://github.com/shibaobun/memex",
+  "author": "shibaobun",
+  "app_features": [],
+  "subdomain": "memex",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "memex_4000_4000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_shibaobun_memex": {
+    "originalImage": "shibaobun/memex",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/shibaobun/memex:3129a048bbd13aaa",
+    "timestamp": "2025-04-21T14:50:07.937Z"
+  },
+  "image_postgres_13": {
+    "originalImage": "postgres:13",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/postgres:7c9b0fe77850f30d",
+    "timestamp": "2025-04-21T14:50:39.934Z"
+  },
+  "memex-db_volume_/var/lib/postgresql/data_action": "emptyDir",
+  "memex-db_volume_/var/lib/postgresql/data_location": "app_data"
+}
